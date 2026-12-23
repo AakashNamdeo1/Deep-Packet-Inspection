@@ -19,6 +19,7 @@ from dpi.packet_parser import PacketParser
 from dpi.pcap_reader import PcapReader, PcapWriter
 from dpi.sni_extractor import HTTPHostExtractor, SNIExtractor
 from dpi.thread_safe_queue import ThreadSafeQueue
+from dpi.compat import check_paths, check_threads
 
 
 @dataclass
