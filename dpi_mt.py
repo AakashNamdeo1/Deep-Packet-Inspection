@@ -164,13 +164,14 @@ class FastPath(Worker):
 
 
 class LoadBalancer(Worker):
-    def __init__(self, fps):
+    def __init__(self, fps, num_lbs):
         super().__init__()
         self._fps = fps
+        self._num_lbs = num_lbs
         self.dispatched = 0
 
     def handle(self, pkt):
-        self._fps[pick(pkt.tuple, self._fps)].queue.push(pkt)
+        self._fps[pick(pkt.tuple, self._fps, self._num_lbs)].queue.push(pkt)
         self.dispatched += 1
 
 
