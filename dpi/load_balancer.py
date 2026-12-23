@@ -26,11 +26,11 @@ class AggregatedStats(NamedTuple):
     total_dispatched: int
 
 
-def pick(flow, choices):
+def pick(flow, choices, skip=1):
     """hash(flow) % len(choices)."""
     if not choices:  # --lbs 0 / --fps 0: the C++ program crashes here too
         die("Floating point exception", 136)
-    return five_tuple_hash(flow) % len(choices)
+    return (five_tuple_hash(flow)//skip) % len(choices)
 
 
 class LoadBalancer:
