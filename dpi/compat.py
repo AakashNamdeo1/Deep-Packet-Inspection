@@ -45,13 +45,22 @@ _STOI = re.compile(r"[ \t\n\v\f\r]*([+-]?[0-9]+)")
 
 
 def stoi(text):
-    """std::stoi: reads a leading integer, ignores what follows, aborts if none."""
+    """Read a leading integer; exit with a clear message if there is none."""
     match = _STOI.match(text)
     if match is None:
-        die("terminate called after throwing an instance of 'std::invalid_argument'\n"
-            "  what():  stoi", 134)
+        die(f"Error: expected a number, got {text!r}", 1)
     value = int(match.group(1))
     if not -2**31 <= value < 2**31:
-        die("terminate called after throwing an instance of 'std::out_of_range'\n"
-            "  what():  stoi", 134)
+        die(f"Error: number out of range: {text}", 1)
     return value
+
+
+def check_paths(input_file, output_file):
+    if (os.path.exists(input_file) and os.path.exists(output_file)
+            and os.path.samefile(input_file, output_file)):
+        die("Error: input and output must be different files", 1)
+
+
+def check_threads(lbs, fps):
+    if lbs < 1 or fps < 1:
+        die("Error: --lbs and --fps must be at least 1", 1)
