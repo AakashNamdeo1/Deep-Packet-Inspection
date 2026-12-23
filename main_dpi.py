@@ -103,6 +103,7 @@ def main(argv):
             return 0
         i += 1
 
+    check_threads(config.num_load_balancers, config.fps_per_lb)
     engine = DPIEngine(config)
     if not engine.initialize():
         err("Failed to initialize DPI engine")
