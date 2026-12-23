@@ -366,6 +366,7 @@ def main(argv):
                 lists[arg].append(argv[i])
         i += 1
 
+    check_threads(config.num_lbs, config.fps_per_lb)
     engine = DPIEngine(config)
     for ip in block_ips:
         engine.rules.block_ip(ip)
