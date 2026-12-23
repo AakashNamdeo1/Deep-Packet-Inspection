@@ -347,6 +347,7 @@ def main(argv):
         return 1
 
     input_file, output_file = argv[1], argv[2]
+    check_paths=(input_file, output_file)
     config = Config()
     block_ips, block_apps, block_domains = [], [], []
     lists = {"--block-ip": block_ips, "--block-app": block_apps,
