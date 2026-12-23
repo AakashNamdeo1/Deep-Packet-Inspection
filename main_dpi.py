@@ -5,6 +5,7 @@ import sys
 
 from dpi.compat import err, init_process, out, stoi
 from dpi.dpi_engine import Config, DPIEngine
+from dpi.compat import check_paths, check_threads
 
 
 def print_usage(program):
