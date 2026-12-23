@@ -127,8 +127,8 @@ class DPIEngine:
         self.stop()
         self._output.close()
 
-        sys.stdout.write(self.generate_report())
-        sys.stdout.write(self.fp_manager.generate_classification_report())
+        out(self.generate_report()[:-1])
+        out(self.fp_manager.generate_classification_report()[:-1])
         return True
 
     def _reader_loop(self, input_file):
