@@ -44,6 +44,7 @@ class LoadBalancer:
         self._per_fp_counts = [0] * len(fp_queues)
         self._running = False
         self._thread = None
+        self.num_lbs = 1
 
     def start(self):
         if self._running:
@@ -73,7 +74,7 @@ class LoadBalancer:
             if job is None:
                 continue
             self._packets_received += 1
-            index = pick(job.tuple, self._fp_queues)
+            index = pick(job.tuple, self._fp_queues, self.num_lbs)
             self._fp_queues[index].push(job)
             self._packets_dispatched += 1
             self._per_fp_counts[index] += 1
@@ -90,6 +91,7 @@ class LBManager:
             start = lb_id * fps_per_lb
             queues = [fp_queues[start + i] for i in range(fps_per_lb)]
             self._lbs.append(LoadBalancer(lb_id, queues, start))
+            self._lbs[-1].num_lbs = num_lbs
         out(f"[LBManager] Created {num_lbs} load balancers, {fps_per_lb} FPs each")
 
     def start_all(self):
