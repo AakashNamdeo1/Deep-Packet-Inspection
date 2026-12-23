@@ -857,8 +857,8 @@ threads. `main_working.py` is the fastest choice for large captures.
 ║ TCP Packets:                  73                              ║
 ║ UDP Packets:                   4                              ║
 ╠══════════════════════════════════════════════════════════════╣
-║ Forwarded:                    69                              ║
-║ Dropped:                       8                              ║
+║ Forwarded:                    71                              ║
+║ Dropped:                       6                              ║
 ╠══════════════════════════════════════════════════════════════╣
 ║ THREAD STATISTICS                                             ║
 ║   LB0 dispatched:             53                              ║
@@ -872,7 +872,7 @@ threads. `main_working.py` is the fastest choice for large captures.
 ╠══════════════════════════════════════════════════════════════╣
 ║ HTTPS                39  50.6% ##########                     ║
 ║ Unknown              16  20.8% ####                           ║
-║ YouTube               4   5.2% # (BLOCKED)                    ║
+║ YouTube               1   1.3% # (BLOCKED)                    ║
 ║ DNS                   4   5.2% #                              ║
 ║ Facebook              3   3.9%                                ║
 ║ ...                                                           ║
