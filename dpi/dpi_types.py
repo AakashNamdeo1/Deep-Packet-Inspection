@@ -166,7 +166,7 @@ def sni_to_app_type(sni):
         return AppType.UNKNOWN
     lower = ascii_lower(sni)
     for app, patterns in _SNI_PATTERNS:
-        if any(pattern in lower for pattern in patterns):
+       if any((lower == p or lower.endswith("." + p)) if "." in p else p in lower for p in patterns):
             return app
     # SNI is present but not recognized: still TLS/HTTPS
     return AppType.HTTPS
