@@ -202,8 +202,7 @@ class DPIEngine:
         self.lbs = []
         for lb in range(config.num_lbs):
             start = lb * config.fps_per_lb
-            self.lbs.append(LoadBalancer(
-                [self.fps[start + i] for i in range(config.fps_per_lb)]))
+            self.lbs.append(LoadBalancer( [self.fps[start + i] for i in range(config.fps_per_lb)], config.num_lbs))
 
     def process(self, input_file, output_file):
         reader = PcapReader()
