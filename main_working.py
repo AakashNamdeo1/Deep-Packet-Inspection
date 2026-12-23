@@ -56,6 +56,7 @@ def main(argv):
         return 1
 
     input_file, output_file = argv[1], argv[2]
+    check_paths=(input_file, output_file)
     rules = BlockingRules()
 
     options = {"--block-ip": rules.block_ip,
