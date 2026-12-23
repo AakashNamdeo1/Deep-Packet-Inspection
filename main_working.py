@@ -12,6 +12,7 @@ from dpi.dpi_types import (AppType, FiveTuple, app_type_to_string, parse_ip,
 from dpi.packet_parser import PacketParser
 from dpi.pcap_reader import PcapReader, PcapWriter
 from dpi.sni_extractor import HTTPHostExtractor, SNIExtractor
+from dpi.compat import check_paths, check_threads
 
 
 @dataclass
