@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Modular multi-threaded DPI engine (port of src/main_dpi.cpp)."""
+"""Modular multi-threaded DPI engine."""
 
 import sys
 
