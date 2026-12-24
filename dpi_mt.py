@@ -91,7 +91,7 @@ class Worker:
             self._thread.join()
 
     def _run(self):
-        # Drain the queue before exiting. C++ always empties it during the
+        # Drain the queue before exiting to ensure all queued packets are processed.
         # 500 ms sleep; Python is slower and must not lose packets.
         while self._running or not self.queue.empty():
             pkt = self.queue.pop(0.1)
