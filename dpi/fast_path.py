@@ -1,4 +1,4 @@
-"""Fast-path threads: tracking, inspection, blocking (port of fast_path.h / .cpp)."""
+"""Fast-path threads: tracking, inspection, blocking."""
 
 import threading
 from collections import Counter
