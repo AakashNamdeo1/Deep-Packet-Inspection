@@ -1,4 +1,4 @@
-"""Shared data types (port of types.h / types.cpp)."""
+"""Shared data types."""
 
 import string
 import threading
