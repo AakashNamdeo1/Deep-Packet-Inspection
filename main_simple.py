@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Simple single-threaded test version (port of src/main_simple.cpp)."""
+"""Simple single-threaded test version."""
 
 import sys
 
