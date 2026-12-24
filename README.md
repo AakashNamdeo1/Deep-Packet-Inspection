@@ -159,7 +159,7 @@ Packet_analyzer-python/
 │   ├── fast_path.py           # FP threads (modular engine)
 │   ├── thread_safe_queue.py   # Thread-safe queue
 │   ├── dpi_engine.py          # Modular engine orchestrator
-│   └── compat.py              # Helpers that mimic C++ behaviour
+│   └── compat.py              
 │
 ├── main.py                     # Packet printer
 ├── main_simple.py              # Lists packets and SNIs
