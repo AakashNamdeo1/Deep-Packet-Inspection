@@ -1,4 +1,4 @@
-"""Payload inspection (port of sni_extractor.h / sni_extractor.cpp).
+"""Payload inspection for TLS SNI and HTTP Host Inpection.
 
 Every function takes the transport payload as bytes and returns None when
 nothing is found. An empty string is a real (found, but empty) result.
