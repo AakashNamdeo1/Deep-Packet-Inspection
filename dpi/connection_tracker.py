@@ -1,4 +1,4 @@
-"""Per-thread flow table (port of connection_tracker.h / .cpp)."""
+"""Per-thread flow table."""
 
 import threading
 import time
