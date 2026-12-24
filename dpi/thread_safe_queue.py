@@ -1,4 +1,4 @@
-"""Bounded blocking queue used between threads (port of thread_safe_queue.h)."""
+"""Bounded blocking queue used between threads."""
 
 import threading
 from collections import deque
