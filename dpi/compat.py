@@ -1,4 +1,4 @@
-"""Small helpers that keep the Python programs behaving like the C++ originals."""
+"""Low-level helper utilities for consistent packet and rule handling."""
 
 import os
 import re
