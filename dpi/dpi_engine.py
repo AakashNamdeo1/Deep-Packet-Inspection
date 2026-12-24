@@ -1,4 +1,4 @@
-"""Orchestrator of the modular engine (port of dpi_engine.h / .cpp).
+"""Orchestrator of the modular engine.
 
   Reader -> Load Balancers -> Fast Paths -> Output Queue -> Output Writer
 """
