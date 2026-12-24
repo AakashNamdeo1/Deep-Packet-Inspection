@@ -1,4 +1,4 @@
-"""Ethernet / IPv4 / TCP / UDP parsing (port of packet_parser.h / .cpp)."""
+"""Ethernet / IPv4 / TCP / UDP parsing."""
 
 import struct
 from dataclasses import dataclass
