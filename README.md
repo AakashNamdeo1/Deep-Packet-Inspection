@@ -159,7 +159,7 @@ Packet_analyzer-python/
 │   ├── fast_path.py           # FP threads (modular engine)
 │   ├── thread_safe_queue.py   # Thread-safe queue
 │   ├── dpi_engine.py          # Modular engine orchestrator
-│   └── compat.py              
+│   └── compat.py              # Low-level helper utilties
 │
 ├── main.py                     # Packet printer
 ├── main_simple.py              # Lists packets and SNIs
@@ -215,7 +215,7 @@ while (raw := reader.read_next_packet()) is not None:
 **What happens:**
 1. Read 16-byte packet header
 2. Read N bytes of packet data (N = header.incl_len)
-3. Return false when no more packets
+3. Return None when no more packets
 
 ### Step 3: Parse Protocol Headers
 
@@ -240,7 +240,7 @@ parsed.dest_ip  = "172.217.14.206"
 parsed.src_port = 54321
 parsed.dest_port = 443
 parsed.protocol = 6 (TCP)
-parsed.has_tcp  = true
+parsed.has_tcp  = True
 ```
 
 **Parsing the Ethernet Header (14 bytes):**
@@ -510,8 +510,8 @@ class ThreadSafeQueue:
 **How it works:**
 - `push()`: Producer adds item, signals waiting consumers
 - `pop()`: Consumer waits until item available, then takes it
-- `mutex`: Only one thread can access at a time
-- `condition_variable`: Efficient waiting (no busy-loop)
+- `threading.Lock`: Only one thread can access at a time
+- `threading_condition`: Efficient waiting (no busy-loop)
 
 ---
 
@@ -541,7 +541,7 @@ class PcapPacketHeader(NamedTuple):
 
 **Key functions:**
 - `open(filename)`: Open PCAP, validate header
-- `readNextPacket(raw)`: Read next packet into buffer
+- `read_next_packet()`: Read next packet into buffer
 - `close()`: Clean up
 
 ### dpi/packet_parser.py
@@ -561,7 +561,7 @@ class PacketParser:
 
 **Important concepts:**
 
-*Network Byte Order:* Network protocols use big-endian (most significant byte first). Your computer might use little-endian. We use `ntohs()` and `ntohl()` to convert:
+*Network Byte Order:* Network protocols use big-endian (most significant byte first). Your computer might use little-endian. We use `struct.unpack_from(">H", data, offset)` and `struct.unpack_from(">I", data, offset)` to convert:
 ```python
 # ">" means network (big-endian) byte order
 port, = struct.unpack_from(">H", data, offset)   # 16-bit
@@ -622,7 +622,7 @@ class AppType(IntEnum):
 
 **sniToAppType function:**
 ```python
-def sni_to_app_type(sni):
+def sni_to_app_typeFunction(sni):
     lower = ascii_lower(sni)
     for app, patterns in _SNI_PATTERNS:   # first match wins
         if any(pattern in lower for pattern in patterns):
@@ -938,9 +938,9 @@ threads. `main_working.py` is the fastest choice for large captures.
 
 ---
 
-## Behaviour Kept From the C++ Version
+## Known Limitations and Quirks
 
-The port reproduces these on purpose. Each is worth fixing if it matters to you.
+Current implementation quirks worth keeping in mind (and if they matter for your use case):
 
 - **Some domains are labelled Twitter/X.** The patterns `x.com` and `t.co` also
   match `netflix.com`, `microsoft.com`, `reddit.com` and others. So
@@ -953,9 +953,6 @@ The port reproduces these on purpose. Each is worth fixing if it matters to you.
 - **Output packets** get their original length replaced by the captured length.
 - **Packet order** in multi-threaded output can differ from the input order.
 
-One thing is **not** kept: the C++ `main_dpi` crashed (segmentation fault) on
-its first packet because a counter list was sized from an already-moved vector.
-`main_dpi.py` works.
 
 ---
 
