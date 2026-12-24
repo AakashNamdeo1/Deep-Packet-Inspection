@@ -1,4 +1,4 @@
-"""Load balancer threads (port of load_balancer.h / .cpp).
+"""Load balancer threads.
 
 Reader -> LB queues -> LB threads -> FP queues -> FP threads
 
