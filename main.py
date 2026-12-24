@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Packet Analyzer: print every packet of a capture (port of src/main.cpp)."""
+"""Packet Analyzer: print every packet of a capture."""
 
 import sys
 import time
