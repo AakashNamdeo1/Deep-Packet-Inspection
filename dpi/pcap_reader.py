@@ -1,4 +1,4 @@
-"""PCAP file reading and writing (port of pcap_reader.h / pcap_reader.cpp)."""
+"""PCAP file reading and writing."""
 
 import struct
 from typing import NamedTuple
