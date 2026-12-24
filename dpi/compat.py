@@ -8,12 +8,9 @@ import sys
 
 def init_process():
     """Call once at the start of every program."""
-    # C++ writes raw bytes. Emit UTF-8 on every platform (the reports use box
-    # drawing characters) and pass odd bytes from packets through unchanged.
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="surrogateescape")
-    # Like a C++ program: Ctrl+C ends all threads at once, and piping into
-    # something like `head` ends quietly instead of raising BrokenPipeError.
+   
     signal.signal(signal.SIGINT, signal.SIG_DFL)
     if hasattr(signal, "SIGPIPE"):
         signal.signal(signal.SIGPIPE, signal.SIG_DFL)
