@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Multi-threaded DPI engine (port of src/dpi_mt.cpp).
+"""Multi-threaded DPI engine.
 
 Architecture: Reader -> LB threads -> FP threads -> Output
 """
