@@ -159,7 +159,7 @@ Packet_analyzer-python/
 │   ├── fast_path.py           # FP threads (modular engine)
 │   ├── thread_safe_queue.py   # Thread-safe queue
 │   ├── dpi_engine.py          # Modular engine orchestrator
-│   └── compat.py              # Low-level helper utilties
+│   └── compat.py              # Low-level helper utilities
 │
 ├── main.py                     # Packet printer
 ├── main_simple.py              # Lists packets and SNIs
@@ -511,7 +511,7 @@ class ThreadSafeQueue:
 - `push()`: Producer adds item, signals waiting consumers
 - `pop()`: Consumer waits until item available, then takes it
 - `threading.Lock`: Only one thread can access at a time
-- `threading_condition`: Efficient waiting (no busy-loop)
+- `threading.condition`: Efficient waiting (no busy-loop)
 
 ---
 
@@ -620,9 +620,9 @@ class AppType(IntEnum):
     # ... more apps
 ```
 
-**sniToAppType function:**
+**sni_to_app_type function:**
 ```python
-def sni_to_app_typeFunction(sni):
+def sni_to_app_type(sni):
     lower = ascii_lower(sni)
     for app, patterns in _SNI_PATTERNS:   # first match wins
         if any(pattern in lower for pattern in patterns):
