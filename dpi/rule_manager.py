@@ -1,4 +1,4 @@
-"""Blocking rules of the modular engine (port of rule_manager.h / .cpp)."""
+"""Blocking rules of the modular engine."""
 
 import os
 import threading
