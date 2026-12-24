@@ -1,7 +1,5 @@
 """Blocking rules shared by main_working.py and dpi_mt.py.
-
-The C++ sources each define this class themselves, with identical behavior.
-Domain rules are simple case-sensitive substring matches.
+Shared rule-matching class with consistent behavior across scripts.
 """
 
 from .compat import err, out
