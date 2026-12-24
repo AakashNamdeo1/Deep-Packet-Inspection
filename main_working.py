@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Single-threaded DPI engine (port of src/main_working.cpp)."""
+"""Single-threaded DPI engine."""
 
 import sys
 from collections import Counter
